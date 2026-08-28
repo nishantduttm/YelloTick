@@ -60,7 +60,9 @@ const SubscriptionOptions = ({ onSubScriptionSelected }) => {
 };
 
 const styles = StyleSheet.create({
-    cardContainer: {},
+    cardContainer: {
+        height:"77%",
+    },
 });
 
 export default SubscriptionOptions;

@@ -26,11 +26,9 @@ const gradientColors = [
     "rgba(202, 31, 63, 1)",
     "rgba(0, 0, 0, 1)",
 ];
-const colors = ["rgba(0, 0, 0, 1)", "rgba(202, 31, 63, 1)"];
-
-
 
 const NextButton = gestureHandlerRootHOC((props) => {
+    let gradientColors = ["rgba(0, 0, 0, 1)", "rgba(202, 31, 63, 1)", "rgba(0, 0, 0, 1)"];
     const X = useSharedValue(0);
     const gradientOffset = useSharedValue(0);
 
@@ -108,7 +106,7 @@ const NextButton = gestureHandlerRootHOC((props) => {
                         ]}
                     >
                         <LinearGradient
-                            colors={gradientColors}
+                            colors={props.color ? [props.color, props.color] : gradientColors}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
                             style={[styles.gradient]}
@@ -164,7 +162,7 @@ const styles = StyleSheet.create({
     },
     text: {
         color: "white",
-        fontSize: 20,
+        fontSize: 20 * scaleHeight,
     },
     buttonContainer: {
         width: "70%",

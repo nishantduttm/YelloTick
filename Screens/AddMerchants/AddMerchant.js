@@ -126,7 +126,7 @@ const AddMerchantScreen = ({
                         <MultiStepper step={5} />
                     </View>
                     {step === 6 && (
-                        <>
+                        <View style={{ flex: 1 }}>
                             <SubscriptionOptions
                                 onSubScriptionSelected={(subscriptionName) =>
                                     setSubscriptionSelected(subscriptionName)
@@ -141,7 +141,7 @@ const AddMerchantScreen = ({
                                     });
                                 }}
                             />
-                        </>
+                        </View>
                     )}
                     {step == 7 && (
                         <PaymentScreen onSubmit={onSubmit.bind(this, 8)} />
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     },
     imageContainer: {
         height: scaleHeight * 50,
-        width: 300,
+        width: 300 * scaleHeight,
         // margin: 5,
         marginTop: scaleHeight * 60,
         // padding: 10,
@@ -207,10 +207,10 @@ const styles = StyleSheet.create({
     },
     stepContainer: {
         height: scaleHeight * 50,
-        marginTop: scaleHeight * 48,
+        marginTop: scaleHeight * 30,
         marginBottom: scaleHeight * 30,
-        // margin: 5,
-        overflow: "hidden",
+        marginHorizontal: 2,
+        // overflow: "hidden",
         alignItems: "center",
     },
 });

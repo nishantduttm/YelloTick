@@ -1,12 +1,20 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
 import CalendarPicker from "react-native-calendar-picker";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import {
     faArrowCircleLeft,
     faArrowCircleRight,
+    faAngleLeft,
+    faAngleRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { getAttendence } from "../../utils/ApiUtils";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const AttendenceCard = () => {
     const [selectedDate, setSelectedDate] = useState(new Date());
@@ -58,8 +66,8 @@ const AttendenceCard = () => {
                     dayLabelsWrapper={{
                         backgroundColor: "#CA1F3F",
                     }}
-                    height={250}
-                    width={300}
+                    height={200 * scaleHeight}
+                    width={300 * scaleHeight}
                     customDayHeaderStyles={() => {
                         return {
                             textStyle: {
@@ -70,30 +78,44 @@ const AttendenceCard = () => {
                         };
                     }}
                     previousComponent={
-                        <View>
+                        <View
+                            style={{
+                                backgroundColor: "black",
+                                borderRadius: 21 * scaleHeight,
+                                padding: 2 * scaleHeight,
+                            }}
+                        >
                             <FontAwesomeIcon
-                                icon={faArrowCircleLeft}
-                                color="black"
-                                size={25}
+                                icon={faAngleLeft}
+                                color="white"
+                                size={18 * scaleHeight}
                             />
                         </View>
                     }
                     nextComponent={
-                        <View>
+                        <View
+                            style={{
+                                backgroundColor: "black",
+                                borderRadius: 21 * scaleHeight,
+                                padding: 2 * scaleHeight,
+                            }}
+                        >
                             <FontAwesomeIcon
-                                icon={faArrowCircleRight}
-                                color="black"
-                                size={25}
+                                icon={faAngleRight}
+                                color="white"
+                                size={18 * scaleHeight}
                             />
                         </View>
                     }
-                    headerWrapperStyle={{ width: "70%" }}
+                    headerWrapperStyle={{ width: "60%" }}
                     monthTitleStyle={{
-                        fontSize: 20,
+                        fontSize: 20 * scaleHeight,
+                        fontWeight: "bold",
                     }}
                     todayBackgroundColor="black"
                     yearTitleStyle={{
-                        fontSize: 20,
+                        fontSize: 20 * scaleHeight,
+                        fontWeight: "bold",
                     }}
                     selectedStartDate={selectedDate}
                     onDateChange={(date) => setSelectedDate(date)}
@@ -108,11 +130,11 @@ const AttendenceCard = () => {
                     customDatesStyles={customDatesStyles}
                 />
             </View>
-            {/* <View style={styles.buttonContainer}>
+            <View style={styles.buttonContainer}>
                 <Pressable style={styles.button}>
                     <Text style={styles.buttonText}>Select Date</Text>
                 </Pressable>
-            </View> */}
+            </View>
         </View>
     );
 };
@@ -122,43 +144,41 @@ export default AttendenceCard;
 const styles = StyleSheet.create({
     container: {
         backgroundColor: "white",
-        borderRadius: 30,
-        height: 340,
-        width: 320,
+        borderRadius: 30 * scaleHeight,
+        height: 350 * scaleHeight,
+        width: 350 * scaleHeight,
     },
     titleCotainer: {
         alignItems: "center",
         justifyContent: "center",
-        marginTop: 5,
+        marginTop: 35 * scaleHeight,
     },
     title: {
         color: "#CA1F3F",
-        fontSize: 40,
+        fontSize: 40 * scaleHeight,
         fontWeight: "bold",
-        textShadowRadius: 2,
-        textShadowColor: "#CA1F3F",
-        letterSpacing: 1,
     },
     buttonContainer: {
         justifyContent: "center",
         alignItems: "center",
         flex: 1,
+        marginTop: 20 * scaleHeight,
     },
     button: {
         width: "70%",
         backgroundColor: "black",
-        borderRadius: 20,
+        borderRadius: 20 * scaleHeight,
         alignItems: "center",
-        padding: 8,
+        padding: 8 * scaleHeight,
     },
     buttonText: {
         color: "white",
-        fontSize: 25,
+        fontSize: 25 * scaleHeight,
     },
     calenderContainer: {
         flex: 1,
-        marginTop: 10,
-        marginBottom: 80,
+        marginTop: 20 * scaleHeight,
+        marginBottom: 80 * scaleHeight,
     },
     calender: {},
 });

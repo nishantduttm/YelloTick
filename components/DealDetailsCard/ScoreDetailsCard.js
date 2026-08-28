@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, Dimensions } from "react-native";
 import React, { useState } from "react";
 import CalendarPicker from "react-native-calendar-picker";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
@@ -6,6 +6,12 @@ import {
     faArrowCircleLeft,
     faArrowCircleRight,
 } from "@fortawesome/free-solid-svg-icons";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const ScoreDetailsCard = ({ score }) => {
     const [selectedDate, setSelectedDate] = useState(new Date());
@@ -26,7 +32,7 @@ const ScoreDetailsCard = ({ score }) => {
             <View style={styles.subtitle2Container}>
                 <Text style={styles.subtitle2Text}>
                     {" "}
-                    Add more merchnats to acheive you goal.
+                    Add more merchants to acheive you goal.
                 </Text>
             </View>
             <View style={styles.buttonContainer}>
@@ -43,50 +49,41 @@ export default ScoreDetailsCard;
 const styles = StyleSheet.create({
     container: {
         backgroundColor: "white",
-        borderRadius: 30,
-        height: 300,
-        width: 300,
+        borderRadius: 30 * scaleHeight,
+        height: 340 * scaleHeight,
+        width: 340 * scaleHeight,
     },
     titleCotainer: {
         alignItems: "center",
         justifyContent: "center",
-        marginTop: 5,
+        marginTop: 35 * scaleHeight,
     },
     title: {
         color: "#CA1F3F",
-        fontSize: 40,
+        fontSize: 40 * scaleHeight,
         fontWeight: "bold",
-        textShadowRadius: 2,
-        textShadowColor: "#CA1F3F",
-        letterSpacing: 1,
-    },
-    buttonContainer: {
-        justifyContent: "center",
-        alignItems: "center",
-        marginBottom: 30,
-        marginTop: 10,
     },
     button: {
         width: "70%",
         backgroundColor: "black",
-        borderRadius: 20,
+        borderRadius: 20 * scaleHeight,
         alignItems: "center",
-        padding: 8,
+        padding: 8 * scaleHeight,
     },
     buttonText: {
         color: "white",
-        fontSize: 20,
+        fontSize: 20 * scaleHeight,
     },
     subtitle1Container: {
         alignItems: "center",
-        marginTop: 10,
+        marginTop: 10 * scaleHeight,
     },
     subtitle2Container: {
         alignItems: "center",
-        marginVertical: 10,
+        marginVertical: 10 * scaleHeight,
     },
     subtitle1Text: {
-        fontSize: 15,
+        fontSize: 15 * scaleHeight,
         fontWeight: "bold",
     },
     subtitle2Text: {
@@ -95,11 +92,15 @@ const styles = StyleSheet.create({
     scoreContainer: {
         alignItems: "center",
         justifyContent: "center",
-        flex: 1,
+        marginVertical: 25 * scaleHeight,
     },
     scoreText: {
-        fontSize: 48,
+        fontSize: 48 * scaleHeight,
         fontWeight: "bold",
         color: "#FFC40C",
+    },
+    buttonContainer: {
+        alignItems: "center",
+        marginTop: 10 * scaleHeight,
     },
 });

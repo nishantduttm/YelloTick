@@ -24,7 +24,7 @@ const SubscriptionCard = ({
         <View style={styles.container}>
             <LinearGradient
                 colors={[primaryColor, secondaryColor]}
-                style={styles.container}
+                style={styles.container1}
             >
                 <View style={styles.heading}>
                     <Text style={styles.title}>{title}</Text>
@@ -37,7 +37,7 @@ const SubscriptionCard = ({
                         }}
                         buttonInnerColor={primaryColor}
                         buttonOuterColor={primaryColor}
-                        buttonSize={16}
+                        buttonSize={16 * scaleHeight}
                         buttonStyle={{ backgroundColor: "white" }}
                         buttonWrapStyle={{}}
                     />
@@ -46,25 +46,33 @@ const SubscriptionCard = ({
                     <FontAwesomeIcon
                         icon={faIndianRupeeSign}
                         color="white"
-                        size={22}
+                        size={22 * scaleHeight}
                     />
                     <Text
                         style={{
                             color: "white",
-                            fontSize: 30,
+                            fontSize: 30 * scaleHeight,
                             fontWeight: "900",
                         }}
                     >
                         {" "}
                         {price}
-                        <Text style={{ fontSize: 10 }}> + Taxes</Text>
+                        <Text style={{ fontSize: 10 * scaleHeight }}>
+                            {" "}
+                            + Taxes
+                        </Text>
                     </Text>
                 </View>
                 <View style={styles.termandco}>
                     <View
                         style={[
                             styles.button,
-                            { backgroundColor: primaryColor },
+                            {
+                                backgroundColor:
+                                    idx == selectedIdx
+                                        ? primaryColor
+                                        : secondaryColor,
+                            },
                         ]}
                     >
                         <Text style={styles.buttonText}>View Details</Text>
@@ -80,52 +88,62 @@ const styles = StyleSheet.create({
     container: {
         alignItems: "center",
         justifyContent: "center",
-        padding: 10,
-        marginTop: 1,
-        marginBottom: 1,
-        borderRadius: 35,
-        marginHorizontal: 20,
+        marginTop: 5 * scaleHeight,
+        marginBottom: 5 * scaleHeight,
+        marginHorizontal: scaleHeight * 30,
+    },
+    container1: {
+        padding: scaleHeight * 5,
+        borderRadius: scaleHeight * 25,
+        elevation: 10,
+        padding: scaleHeight * 5,
+        alignItems: "center",
+        justifyContent: "center",
+        shadowColor: "black",
+        shadowOffset: { width: 0, height: 5 },
+        shadowOpacity: 1,
+        shadowRadius: 3.84,
     },
     heading: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
         width: "90%",
-        marginLeft: 20,
-        marginRight: 20,
-        marginTop: 5,
+        marginLeft: scaleHeight * 20,
+        marginRight: scaleHeight * 20,
+        marginTop: 5 * scaleHeight,
     },
     taxes: {
-        fontSize: 12,
+        fontSize: scaleHeight * 12,
     },
     termandco: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
         width: "100%",
-        marginTop: 10,
-        marginBottom: 10,
-        paddingHorizontal: 10,
+        marginTop: scaleHeight * 10,
+        marginBottom: scaleHeight * 10,
+        paddingHorizontal: scaleHeight * 10,
     },
     button: {
-        padding: 5,
-        paddingVertical:6,
-        borderRadius: 20,
-        paddingHorizontal: 30,
+        padding: scaleHeight * 5,
+        paddingVertical: scaleHeight * 6,
+        borderRadius: scaleHeight * 20,
+        paddingHorizontal: scaleHeight * 30,
     },
     buttonText: {
         color: "white",
-        fontSize: 14,
+        fontSize: scaleHeight * 14,
         fontWeight: "bold",
     },
     title: {
         color: "white",
-        fontSize: 15,
+        fontSize: scaleHeight * 12,
         fontWeight: "bold",
     },
     priceContainer: {
         flexDirection: "row",
-        marginVertical: 5,
+        marginVertical: scaleHeight * 14,
         alignItems: "center",
     },
 });

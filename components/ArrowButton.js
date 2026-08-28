@@ -1,7 +1,13 @@
 import React from "react";
-import { View, Text, StyleSheet, Pressable } from "react-native";
+import { View, Text, StyleSheet, Pressable, Dimensions } from "react-native";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const ArrowButton = (props) => {
     let backgroundColor = props.backgroundColor
@@ -14,7 +20,7 @@ const ArrowButton = (props) => {
         >
             <Text style={styles.text}>{props.text}</Text>
             <View style={styles.icon}>
-                <FontAwesomeIcon icon={faArrowRight} color="white" size={22} />
+                <FontAwesomeIcon icon={faArrowRight} color="white" size={scaleHeight * 22} />
             </View>
         </Pressable>
     );
@@ -26,21 +32,21 @@ const styles = StyleSheet.create({
         alignItems: "center",
         width: "100%",
         backgroundColor: "#CA1F3F",
-        borderRadius: 20,
-        paddingVertical: 10,
+        borderRadius: scaleHeight * 20,
+        paddingVertical: scaleHeight * 10,
         justifyContent: "space-around",
         width: "80%",
-        marginTop: 10,
+        marginTop: scaleHeight * 10,
     },
     text: {
         color: "white",
-        fontSize: 18,
+        fontSize: scaleHeight * 12,
         fontWeight: "bold",
     },
     icon: {
         position: "absolute",
         right: 0,
-        marginRight: 10,
+        marginRight: scaleHeight * 10,
     },
 });
 

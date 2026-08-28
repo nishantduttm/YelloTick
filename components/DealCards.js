@@ -1,6 +1,16 @@
-import { Card, Text, StyleSheet, View, Pressable, Dimensions } from "react-native";
+import {
+    Card,
+    Text,
+    StyleSheet,
+    View,
+    Pressable,
+    Dimensions,
+    Image,
+} from "react-native";
+import { useEffect } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import { faEllipsis } from "@fortawesome/free-solid-svg-icons";
+import * as SplashScreen from "expo-splash-screen";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import {
     faReply,
@@ -8,12 +18,16 @@ import {
     faIndianRupee,
     faBookmark,
 } from "@fortawesome/free-solid-svg-icons";
+import { useFonts } from "expo-font";
+import react from "react";
 
 const screenWidth = Dimensions.get("window").width;
 const screenHeight = Dimensions.get("window").height;
 const referenceHeight = 830;
 
 const scaleHeight = screenHeight / referenceHeight;
+
+SplashScreen.preventAutoHideAsync();
 
 const dealCardsMapping = {
     dealsClosed: {
@@ -29,8 +43,8 @@ const dealCardsMapping = {
         primaryColor: "#CA1F3F",
         secondaryColor: "#CA1F3F",
         buttonText: "Overview",
-        icon: faReply,
         strongColor: "#941029",
+        image: require("../assets/downarrow.png"),
     },
     yourScore: {
         heading: "Your Score",
@@ -51,6 +65,20 @@ const dealCardsMapping = {
 };
 
 const DealCard = ({ type, score, onClick, idx }) => {
+    const [loaded, error] = useFonts({
+        "Inter-Black": require("../assets/fonts/Inter-ExtraBold.ttf"),
+    });
+
+    useEffect(() => {
+        if (loaded || error) {
+            SplashScreen.hideAsync();
+        }
+    }, [loaded, error]);
+
+    if (!loaded && !error) {
+        return null;
+    }
+
     return (
         <LinearGradient
             colors={[
@@ -72,7 +100,7 @@ const DealCard = ({ type, score, onClick, idx }) => {
                 </View>
             </View>
             <View style={styles.scoreContainer}>
-                <Text style={[styles.score, { fontFamily: "varela-round" }]}>
+                <Text style={[styles.score, { fontFamily: "Inter-Black" }]}>
                     {score}
                 </Text>
             </View>
@@ -83,11 +111,23 @@ const DealCard = ({ type, score, onClick, idx }) => {
                         { borderColor: dealCardsMapping[type].strongColor },
                     ]}
                 >
-                    <FontAwesomeIcon
-                        icon={dealCardsMapping[type].icon}
-                        color={dealCardsMapping[type].strongColor}
-                        size={16 * scaleHeight}
-                    />
+                    {dealCardsMapping[type].icon && (
+                        <FontAwesomeIcon
+                            icon={dealCardsMapping[type].icon}
+                            color={dealCardsMapping[type].strongColor}
+                            size={16 * scaleHeight}
+                        />
+                    )}
+                    {dealCardsMapping[type].image && (
+                        <Image
+                            source={dealCardsMapping[type].image}
+                            resizeMode="contain"
+                            style={{
+                                height: 18 * scaleHeight,
+                                width: 18 * scaleHeight,
+                            }}
+                        />
+                    )}
                 </View>
                 <View
                     style={[
@@ -155,9 +195,9 @@ const styles = StyleSheet.create({
         marginVertical: 5 * scaleHeight,
     },
     score: {
-        fontSize: 40 * scaleHeight,
-        fontWeight: "900",
+        fontSize: 30 * scaleHeight,
         color: "white",
+        fontFamily: "Inter-Black",
     },
     iconAndButtonConatiner: {
         flexDirection: "row",
@@ -178,7 +218,7 @@ const styles = StyleSheet.create({
     },
     buttonText: {
         color: "white",
-        fontSize: 16 * scaleHeight,
-        fontWeight: "900",
+        fontSize: 10 * scaleHeight,
+        fontWeight: "bold",
     },
 });

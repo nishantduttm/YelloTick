@@ -319,9 +319,9 @@ const styles = StyleSheet.create({
     heading: {
         color: "white",
         alignSelf: "left",
-        fontSize: 16,
-        marginTop: 5,
-        marginLeft: 48,
-        marginBottom: 5,
+        fontSize:scaleHeight * 16,
+        marginTop: scaleHeight * 5,
+        marginLeft: scaleHeight * 48,
+        marginBottom: scaleHeight * 5,
     },
 });

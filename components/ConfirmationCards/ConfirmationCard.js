@@ -1,5 +1,11 @@
-import { View, Text, StyleSheet, Image } from "react-native";
+import { View, Text, StyleSheet, Image, Dimensions } from "react-native";
 import ArrowButton from "../ArrowButton";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const ConfirmationCard1 = ({ merchantId, onClick1, onClick2 }) => {
     return (
@@ -14,7 +20,11 @@ const ConfirmationCard1 = ({ merchantId, onClick1, onClick2 }) => {
                 </Text>
             </View>
             <View style={styles.imageContainer}>
-                <Image source={require("../../assets/tick.png")} />
+                <Image
+                    resizeMode="contain"
+                    source={require("../../assets/tick.png")}
+                    style={{ height: "100%", width: "100%" }}
+                />
             </View>
             <View style={styles.buttonContainer}>
                 <ArrowButton
@@ -41,7 +51,11 @@ const ConfirmationCard2 = ({ onClick }) => {
                 <Text style={styles.subheading}>Profile in 3 Days.</Text>
             </View>
             <View style={styles.imageContainer}>
-                <Image source={require("../../assets/tick.png")} />
+                <Image
+                    resizeMode="contain"
+                    source={require("../../assets/tick.png")}
+                    style={{ height: "100%", width: "100%" }}
+                />
             </View>
             <View style={styles.buttonContainer}>
                 <ArrowButton text={"Publish Profile"} onClick={onClick} />
@@ -57,7 +71,11 @@ const ConfirmationCard3 = ({ score, onClick }) => {
                 <Text style={styles.heading}>Congratualtions!</Text>
             </View>
             <View style={styles.imageContainer}>
-                <Image source={require("../../assets/stargroup.png")} />
+                <Image
+                    resizeMode="contain"
+                    source={require("../../assets/stargroup.png")}
+                    style={{ height: "100%", width: "100%" }}
+                />
             </View>
             <View style={styles.subheadingContainer}>
                 <Text style={styles.subheading}>
@@ -77,34 +95,37 @@ const styles = StyleSheet.create({
         alignItems: "center",
         backgroundColor: "white",
         width: "80%",
-        borderRadius: 30,
-        paddingVertical: 20,
+        borderRadius: 30 * scaleHeight,
+        paddingVertical: 20 * scaleHeight,
     },
     heading: {
-        fontSize: 40,
+        fontSize: 30 * scaleHeight,
         alignSelf: "center",
         fontWeight: "bold",
     },
     subheadingContainer: {
-        marginTop: 10,
+        marginTop: 20 * scaleHeight,
     },
     headingContainer: {
-        marginTop: 10,
+        marginTop: 10 * scaleHeight,
     },
     subheading: {
         alignSelf: "center",
         color: "green",
-        fontSize: 18,
-        paddingHorizontal: 12,
+        fontSize: 12 * scaleHeight,
+        paddingHorizontal: 12 * scaleHeight,
     },
     id: {
         fontWeight: "bold",
     },
     imageContainer: {
+        marginTop: 20,
+        height: 40,
+        width: 140,
         alignSelf: "center",
     },
     buttonContainer: {
-        marginTop: 30,
+        marginTop: 30 * scaleHeight,
         width: "100%",
         alignItems: "center",
     },

@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
 import CalendarPicker from "react-native-calendar-picker";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
@@ -9,6 +9,12 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { getWeekNo, getStartDatAndEndDate } from "../../utils/common-utils";
 import { getSalesProfile } from "../../utils/ApiUtils";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const WeekScoreItem = ({ text, score, totalScore }) => {
     const buttonBackgroundColor = text === "This Week" ? "white" : "black";
@@ -52,27 +58,27 @@ const WeekScoreItem = ({ text, score, totalScore }) => {
 
 const WeekScoreItemStyle = StyleSheet.create({
     container: {
-        marginHorizontal: 20,
-        marginVertical: 4,
+        marginHorizontal: 20 * scaleHeight,
+        marginVertical: 4 * scaleHeight,
         flexDirection: "row",
         justifyContent: "space-around",
         alignItems: "center",
     },
     button: {
-        borderRadius: 20,
+        borderRadius: 20 * scaleHeight,
         alignItems: "center",
-        padding: 8,
-        paddingHorizontal: 30,
+        padding: 8 * scaleHeight,
+        paddingHorizontal: 30 * scaleHeight,
         elevation: 9,
         width: "60%",
     },
     buttonText: {
         color: "white",
-        fontSize: 20,
+        fontSize: 20 * scaleHeight,
         fontWeight: "bold",
     },
     scoreText: {
-        fontSize: 30,
+        fontSize: 30 * scaleHeight,
         fontWeight: "bold",
     },
 });
@@ -154,25 +160,23 @@ export default DealClosedCard;
 const styles = StyleSheet.create({
     container: {
         backgroundColor: "white",
-        borderRadius: 30,
-        height: 300,
-        width: 300,
+        borderRadius: 30 * scaleHeight,
+        height: 350 * scaleHeight,
+        width: 350 * scaleHeight,
     },
     titleCotainer: {
         alignItems: "center",
         justifyContent: "center",
-        marginTop: 5,
+        marginTop: 35 * scaleHeight,
     },
     title: {
         color: "#CA1F3F",
-        fontSize: 40,
+        fontSize: 40 * scaleHeight,
         fontWeight: "bold",
-        textShadowRadius: 2,
-        textShadowColor: "#CA1F3F",
-        letterSpacing: 1,
+        
     },
     scoreConrtainer: {
-        marginVertical: 10,
-        marginTop: 30,
+        marginVertical: 10 * scaleHeight,
+        marginTop: 30 * scaleHeight,
     },
 });

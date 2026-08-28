@@ -1,9 +1,15 @@
-import { View, Text, StyleSheet, TextInput } from "react-native";
+import { View, Text, StyleSheet, TextInput, Dimensions } from "react-native";
 import FormField from "../FormFields/FormField";
 import NextButton from "../NextButton";
 import { useState } from "react";
 import { showToast } from "../../utils/ToastUtils";
 import { isEmpty } from "../../utils/common-utils";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const QRIdVerificationScreen = (props) => {
     const [qrId, setQRId] = useState("");
@@ -49,17 +55,17 @@ const styles = StyleSheet.create({
         flex: 1,
         width: "100%",
         backgroundColor: "black",
-        borderTopLeftRadius: 40,
-        borderTopRightRadius: 40,
-        paddingHorizontal: 20,
+        borderTopLeftRadius: 40 * scaleHeight,
+        borderTopRightRadius: 40 * scaleHeight,
+        paddingHorizontal: 20 * scaleHeight,
     },
     inputContainer: {
-        marginTop: 50,
-        marginBottom: 20,
+        marginTop: 50 * scaleHeight,
+        marginBottom: 20 * scaleHeight,
     },
     buttonContainer: {
         height: "100%",
-        marginVertical: 20,
+        marginVertical: 20 * scaleHeight,
     },
 });
 

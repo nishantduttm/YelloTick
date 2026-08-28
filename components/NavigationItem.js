@@ -23,16 +23,16 @@ const scaleHeight = screenHeight / referenceHeight;
 
 const propMapping = {
     markAttendance: {
-        icon: faUserCheck,
         text: "Mark Attendance",
+        image: require("../assets/verify.png"),
     },
     viewProfile: {
-        icon: faEye,
         text: "View Profile",
+        image: require("../assets/eye.png"),
     },
     addMerchant: {
-        icon: faPlus,
         text: "Add Merchant",
+        image: require("../assets/plus.png"),
     },
     punchIn: {
         icon: faIdBadge,
@@ -46,6 +46,7 @@ const propMapping = {
 
 const NavigationItem = ({ type, onClick, disabled, disabledMessage }) => {
     let icon = propMapping[type].icon;
+    let image = propMapping[type].image;
     const containerStyle = disabled
         ? [styles.container, styles.disabled]
         : styles.container;
@@ -61,14 +62,28 @@ const NavigationItem = ({ type, onClick, disabled, disabledMessage }) => {
             }
         >
             <View style={styles.iconContainer}>
-                <FontAwesomeIcon
-                    icon={icon}
-                    color="white"
-                    size={25 * scaleHeight}
-                />
+                {icon && (
+                    <FontAwesomeIcon
+                        icon={icon}
+                        color="white"
+                        size={25 * scaleHeight}
+                    />
+                )}
+                {image && (
+                    <Image
+                        source={image}
+                        resizeMode="contain"
+                        style={{
+                            height: 40 * scaleHeight,
+                            width: 40 * scaleHeight,
+                        }}
+                    />
+                )}
             </View>
             <View style={styles.textContainer}>
-                <Text>{propMapping[type].text}</Text>
+                <Text style={{ fontWeight: "600", fontSize: 16 * scaleHeight, marginLeft:21}}>
+                    {propMapping[type].text}
+                </Text>
             </View>
             <View style={styles.angleContainer}>
                 <FontAwesomeIcon
@@ -89,11 +104,12 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         marginVertical: 10 * scaleHeight,
+        alignSelf:"center"
     },
     iconContainer: {
-        padding: 25 * scaleHeight,
+        padding: 15 * scaleHeight,
         backgroundColor: "#CA1F3F",
-        borderRadius: 20 * scaleHeight,
+        borderRadius: 24 * scaleHeight,
         borderColor: "white",
         borderWidth: 8 * scaleHeight,
         elevation: 10,
@@ -101,15 +117,15 @@ const styles = StyleSheet.create({
     },
     textContainer: {
         position: "relative",
-        left: -10 * scaleHeight,
+        left: -17 * scaleHeight,
         backgroundColor: "white",
-        padding: 25 * scaleHeight,
-        borderRadius: 10 * scaleHeight,
-        width: "60%",
+        padding: 20 * scaleHeight,
+        borderRadius: 18 * scaleHeight,
+        width: "50%",
     },
     angleContainer: {
         position: "relative",
-        left: -20 * scaleHeight,
+        left: -32 * scaleHeight,
         backgroundColor: "black",
         borderRadius: 24 * scaleHeight,
         padding: 8 * scaleHeight,

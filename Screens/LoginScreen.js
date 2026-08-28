@@ -73,6 +73,8 @@ const LoginScreen = ({ onSuccess, loginInProgressProp }) => {
                 <View style={styles.imageContainer}>
                     <Image
                         source={require("../assets/yellotickmainlogo.png")}
+                        resizeMode="contain"
+                        style={{ width: "100%", height:"100%" }}
                     />
                 </View>
                 <View style={styles.inputContainer}>
@@ -175,9 +177,11 @@ const styles = StyleSheet.create({
         backgroundColor: "white",
     },
     imageContainer: {
-        margin: scaleHeight * 10, // Utilize scaleDimension for responsive scaling
         marginTop: scaleHeight * 109,
         alignItems: "center",
+        justifyContent:"center",
+        width: "100%",
+        height:80 * scaleHeight,
     },
     inputContainer: {
         justifyContent: "center",
@@ -207,7 +211,7 @@ const styles = StyleSheet.create({
     labels: {
         position: "absolute",
         right: scaleHeight * 10,
-        fontSize: scaleHeight * 15,
+        fontSize: scaleHeight * 17,
     },
     bottomCard: {
         backgroundColor: "black",

@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, Dimensions } from "react-native";
 import React from "react";
 import { CircularProgressBase } from "react-native-circular-progress-indicator";
 import {
@@ -9,6 +9,12 @@ import { useState, useEffect } from "react";
 import Loader from "../Loader";
 import { getSalesProfile } from "../../utils/ApiUtils";
 import { safeDivisionPercentage } from "../../utils/common-utils";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const WeekScoreItem = ({ text, score, totalScore }) => {
     const buttonBackgroundColor = text === "Today" ? "white" : "black";
@@ -38,27 +44,27 @@ const WeekScoreItem = ({ text, score, totalScore }) => {
 
 const WeekScoreItemStyle = StyleSheet.create({
     container: {
-        marginHorizontal: 20,
-        marginVertical: 4,
+        marginHorizontal: scaleHeight * 20,
+        marginVertical: scaleHeight * 4,
         flexDirection: "row",
         justifyContent: "space-around",
         alignItems: "center",
     },
     button: {
-        borderRadius: 20,
+        borderRadius: scaleHeight * 20,
         alignItems: "center",
-        padding: 8,
-        paddingHorizontal: 30,
+        padding: scaleHeight * 8,
+        paddingHorizontal: scaleHeight * 30,
         elevation: 9,
-        width: "60%",
+        width: "50%",
     },
     buttonText: {
         color: "white",
-        fontSize: 20,
-        fontWeight: "bold",
+        fontSize: scaleHeight * 14,
+        fontWeight: "600",
     },
     scoreText: {
-        fontSize: 30,
+        fontSize: scaleHeight * 30,
         fontWeight: "bold",
         color: "#CA1F3F",
     },
@@ -91,22 +97,22 @@ const DealsPendinCard = ({ currentSales, currentPending, target }) => {
             <View style={styles.titleCotainer}>
                 <Text style={styles.title}>Deals Pending</Text>
             </View>
-            <View style={styles.scoreConrtainer}>
+            <View style={styles.scoreContainer}>
                 <CircularProgressBase
                     value={currentPending / target}
-                    radius={55}
+                    radius={scaleHeight * 55}
                     activeStrokeColor={"#2cbade"}
                     inActiveStrokeColor={"#f7f7f7"}
-                    inActiveStrokeWidth={5}
-                    activeStrokeWidth={5}
+                    inActiveStrokeWidth={scaleHeight * 5}
+                    activeStrokeWidth={scaleHeight * 5}
                 >
                     <CircularProgressBase
                         value={currentSales / target}
-                        radius={45}
+                        radius={scaleHeight * 45}
                         activeStrokeColor={"#b84fe8"}
                         inActiveStrokeColor={"#f7f7f7"}
-                        inActiveStrokeWidth={5}
-                        activeStrokeWidth={5}
+                        inActiveStrokeWidth={scaleHeight * 5}
+                        activeStrokeWidth={scaleHeight * 5}
                     >
                         <Text>
                             {roundToOneDigit(
@@ -130,25 +136,22 @@ export default DealsPendinCard;
 const styles = StyleSheet.create({
     container: {
         backgroundColor: "white",
-        borderRadius: 30,
-        height: 300,
-        width: 300,
+        borderRadius: 30 * scaleHeight,
+        height: 350 * scaleHeight,
+        width: 350 * scaleHeight,
     },
     titleCotainer: {
         alignItems: "center",
         justifyContent: "center",
-        marginTop: 5,
+        marginTop: 35 * scaleHeight,
     },
     title: {
         color: "#CA1F3F",
-        fontSize: 40,
+        fontSize: 40 * scaleHeight,
         fontWeight: "bold",
-        textShadowRadius: 2,
-        textShadowColor: "#CA1F3F",
-        letterSpacing: 1,
     },
-    scoreConrtainer: {
-        marginVertical: 15,
+    scoreContainer: {
+        marginVertical: 15 * scaleHeight,
         // marginTop: 30,
         alignItems: "center",
         justifyContent: "center",

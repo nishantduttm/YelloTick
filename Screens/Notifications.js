@@ -1,4 +1,4 @@
-import { View, StyleSheet, Text, Image, Pressable } from "react-native";
+import { View, StyleSheet, Text, Image, Pressable, Dimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import {
@@ -12,6 +12,12 @@ import NextButton from "../components/NextButton";
 import Loader from "../components/Loader";
 import { FlatList } from "react-native";
 import { generateLightColorHex } from "../utils/common-utils";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const NotificationItem = ({ text }) => {
     return (
@@ -29,26 +35,26 @@ const NotificationItem = ({ text }) => {
 
 const NotificationItemStyle = StyleSheet.create({
     notificationContainer: {
-        elevation: 10,
+        elevation: scaleHeight * 10,
         alignItems: "center",
         marginVertical: 10,
         flexDirection: "row",
-        marginHorizontal: 5,
-        paddingVertical: 15,
-        paddingHorizontal: 20,
+        marginHorizontal: scaleHeight * 5,
+        paddingVertical: scaleHeight * 15,
+        paddingHorizontal: scaleHeight * 20,
         width: "70%",
-        borderRadius: 30,
+        borderRadius: scaleHeight * 30,
         alignSelf: "center",
         backgroundColor: "white",
     },
     notificationColor: {
-        height: 16,
-        width: 16,
-        borderRadius: 8,
+        height: scaleHeight * 14,
+        width: scaleHeight * 14,
+        borderRadius: scaleHeight * 7,
     },
     notificationText: {
-        fontSize: 18,
-        marginLeft: 40,
+        fontSize: scaleHeight * 14,
+        marginLeft: scaleHeight * 15,
     },
 });
 
@@ -78,15 +84,15 @@ const MenuOptions = ({ style, onLogout }) => {
 
 const menuStyle = StyleSheet.create({
     menuContainer: {
-        borderRadius: 20,
+        borderRadius: scaleHeight * 20,
         backgroundColor: "white",
     },
     itemContainer: {
         flexDirection: "row",
         borderBottomWidth: 0.2,
         borderColor: "grey",
-        paddingTop: 25,
-        paddingBottom: 10,
+        paddingTop: scaleHeight * 25,
+        paddingBottom: scaleHeight * 10,
         justifyContent: "space-around",
     },
     itemText: {
@@ -133,7 +139,8 @@ const NotificationScreen = ({
                     >
                         <Image
                             style={styles.icon}
-                            source={require("../assets/baricon.png")}
+                            source={require("../assets/HamburgerIcon.png")}
+                            resizeMode="contain"
                         />
                     </Pressable>
                 </View>
@@ -205,14 +212,14 @@ const styles = StyleSheet.create({
     inputContainer: {
         // flex: 3,
         backgroundColor: "white",
-        borderTopLeftRadius: 40,
-        borderTopRightRadius: 40,
+        borderTopLeftRadius: scaleHeight * 40,
+        borderTopRightRadius: scaleHeight * 40,
         textAlign: "center",
         width: "100%",
         height: "100%",
         flex: 1,
         position: "absolute",
-        top: 120,
+        top: scaleHeight * 140,
         // paddingHorizontal: 20,
     },
     toggleBarIcon: {
@@ -220,44 +227,41 @@ const styles = StyleSheet.create({
     },
     heading: {
         flexDirection: "row",
-        marginTop: 10,
+        marginTop: scaleHeight * 40,
         marginBottom: 0,
-        paddingHorizontal: 20,
-        marginLeft: 10,
+        paddingHorizontal: scaleHeight * 20,
+        marginLeft: scaleHeight * 10,
         alignItems: "center",
     },
     textContainer: {
-        marginTop: 5,
+        marginTop: scaleHeight * 5,
     },
     text: {
         color: "white",
         fontWeight: "bold",
-        fontSize: 20,
+        fontSize: scaleHeight * 20,
     },
     toggleIconDiv: {
-        elevation: 4,
-        backgroundColor: "#e81e43",
-        padding: 2,
-        overflow: "hidden",
-        borderRadius: 100,
-        shadowOffset: { height: 0, width: 1 },
-        shadowOpacity: 0.8,
-        height: 55,
-        width: 55,
+        borderRadius: scaleHeight * 100,
+        height: scaleHeight *  65,
+        width: scaleHeight * 65,
         justifyContent: "center",
         alignItems: "center",
-        marginTop: 5,
+        marginTop: scaleHeight * 5,
     },
     iconContainer: {
         // position: "absolute",
         // left: 10,
-        marginTop: 20,
-        marginRight: 10,
+        marginTop: scaleHeight * 20,
+        marginRight: scaleHeight * 10,
     },
-    icon: {},
+    icon: {
+        height: "100%",
+        width: "100%",
+    },
     goodMorningText: {
         color: "white",
-        fontSize: 20,
+        fontSize: scaleHeight * 20,
     },
     name: {
         color: "white",
@@ -266,21 +270,21 @@ const styles = StyleSheet.create({
     },
     addButtonContainer: {
         flexDirection: "row",
-        marginTop: 40,
+        marginTop: scaleHeight * 40,
         justifyContent: "flex-end",
-        marginRight: 20,
-        borderRadius: 14,
+        marginRight: scaleHeight * 20,
+        borderRadius: scaleHeight * 14,
     },
     plusIcon: {
-        borderRadius: 28,
-        elevation: 20,
-        padding: 10,
+        borderRadius: scaleHeight * 28,
+        elevation: scaleHeight * 20,
+        padding: scaleHeight * 10,
         backgroundColor: "white",
     },
     menuItem: {
         position: "absolute",
-        top: 100,
-        left: 20,
+        top: scaleHeight * 100,
+        left: scaleHeight * 20,
         elevation: 10,
     },
     bottomCard: {
@@ -289,7 +293,7 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 40,
         position: "absolute",
         bottom: 0,
-        top: 700,
+        top: scaleHeight * 750,
         width: "100%",
         justifyContent: "space-around",
         flexDirection: "row",
@@ -300,7 +304,7 @@ const styles = StyleSheet.create({
         width: "100%",
         flexDirection: "row",
         alignItems: "center",
-        marginHorizontal: 30,
+        marginHorizontal: scaleHeight * 30,
         justifyContent: "space-around",
     },
     menuCard: {
@@ -319,11 +323,11 @@ const styles = StyleSheet.create({
     },
     headingText: {
         flexDirection: "column",
-        marginTop: 10,
-        marginLeft: 10,
+        marginTop: scaleHeight * 10,
+        marginLeft: scaleHeight * 10,
     },
     mainHeading: {
-        fontSize: 30,
+        fontSize: scaleHeight * 30,
         fontWeight: "bold",
         color: "white",
     },
@@ -333,31 +337,31 @@ const styles = StyleSheet.create({
     },
     addButtonContainer: {
         backgroundColor: "#f7f5f5",
-        borderRadius: 50,
-        padding: 8,
-        height: 90,
-        width: 90,
+        borderRadius: scaleHeight * 50,
+        padding: scaleHeight * 8,
+        height: scaleHeight * 90,
+        width: scaleHeight * 90,
         alignItems: "center",
         justifyContent: "center",
         position: "absolute",
-        top: 660,
+        top: scaleHeight * 710,
         alignSelf: "center",
     },
     homeButton: {},
     logoutButton: {},
     addButton: {
         backgroundColor: "white",
-        borderRadius: 35,
+        borderRadius: scaleHeight * 35,
         padding: 8,
-        height: 70,
-        width: 70,
+        height: scaleHeight * 70,
+        width: scaleHeight * 70,
         alignItems: "center",
         justifyContent: "center",
         elevation: 10,
     },
     notificationContainer: {
-        height: "60%",
-        marginTop: 30,
+        height: "70%",
+        marginTop: scaleHeight * 30,
     },
 });
 

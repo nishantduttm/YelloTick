@@ -1,9 +1,21 @@
-import { View, StyleSheet, Text, Image, Pressable } from "react-native";
+import {
+    View,
+    StyleSheet,
+    Text,
+    Image,
+    Pressable,
+    Dimensions,
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import { faPowerOff, faShareNodes } from "@fortawesome/free-solid-svg-icons";
 import { showToast } from "../../utils/ToastUtils";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+const scaleHeight = screenHeight / referenceHeight;
 
 const MenuOptions = ({ style, onLogout }) => {
     return (
@@ -39,8 +51,8 @@ const menuStyle = StyleSheet.create({
         flexDirection: "row",
         borderBottomWidth: 0.2,
         borderColor: "grey",
-        paddingTop: 25,
-        paddingBottom: 10,
+        paddingTop: 25 * scaleHeight,
+        paddingBottom: 10 * scaleHeight,
         justifyContent: "space-around",
     },
     itemText: {
@@ -66,8 +78,9 @@ const AddMerchantScreen2 = (props) => {
                     }}
                 >
                     <Image
-                        style={styles.icon}
-                        source={require("../../assets/baricon.png")}
+                        style={styles.icon1}
+                        source={require("../../assets/HamburgerIcon.png")}
+                        resizeMode="contain"
                     />
                 </Pressable>
                 <View style={styles.textContainer}>
@@ -80,6 +93,7 @@ const AddMerchantScreen2 = (props) => {
                     <Image
                         style={styles.icon}
                         source={require("../../assets/whitebellicon.png")}
+                        resizeMode="contain"
                     />
                 </Pressable>
             </View>
@@ -98,7 +112,7 @@ const styles = StyleSheet.create({
     rootContainer: {
         flex: 1,
         width: "100%",
-        paddingTop: 30,
+        paddingTop: 30 * scaleHeight,
     },
     inputContainer: {
         flex: 1,
@@ -106,10 +120,8 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: 40,
         borderTopRightRadius: 40,
         textAlign: "center",
-        position: "relative",
         width: "100%",
-        height: "100%",
-        top: 20,
+        top: 20 * scaleHeight,
         // paddingHorizontal: 20,
     },
     toggleBarIcon: {
@@ -117,50 +129,58 @@ const styles = StyleSheet.create({
     },
     heading: {
         flexDirection: "row",
-        marginTop: 10,
+        marginTop: 10 * scaleHeight,
         marginBottom: 0,
-        paddingHorizontal: 20,
+        paddingHorizontal: 20 * scaleHeight,
         justifyContent: "space-between",
         alignItems: "center",
     },
     textContainer: {
-        marginTop: 5,
+        marginTop: 5 * scaleHeight,
     },
     text: {
         color: "white",
         fontWeight: "bold",
-        fontSize: 20,
+        fontSize: 20 * scaleHeight,
     },
     toggleIconDiv: {
-        elevation: 10,
-        backgroundColor: "#e81e43",
-        padding: 10,
-        overflow: "hidden",
-        borderRadius: 100,
-        shadowOffset: { height: 0, width: 1 },
-        shadowOpacity: 0.8,
-        shadowRadius: 1,
-        shadowColor: "black",
+        borderRadius: 100 * scaleHeight,
+        justifyContent: "center",
+        alignItems: "center",
+        height: 65 * scaleHeight,
+        width: 65 * scaleHeight,
     },
     bellIconDiv: {
+        alignItems: "center",
+        justifyContent: "center",
         elevation: 10,
         backgroundColor: "black",
-        padding: 8,
-        overflow: "hidden",
+        padding: 8 * scaleHeight,
         borderRadius: 100,
         shadowOffset: { height: 0, width: 1 },
         shadowOpacity: 0.8,
         shadowRadius: 1,
         shadowColor: "black",
+        marginTop: 10 * scaleHeight,
+        height: 50 * scaleHeight,
+        width: 50 * scaleHeight,
     },
     icon: {
         // height: 30,
         // width: 30,
+        height: "100%",
+        width: "100%",
+    },
+    icon1: {
+        // height: 30,
+        // width: 30,
+        height: "100%",
+        width: "100%",
     },
     menuItem: {
         position: "absolute",
-        top: 70,
-        left: 10,
+        top: 120 * scaleHeight,
+        left: 10 * scaleHeight,
         elevation: 20,
     },
 });

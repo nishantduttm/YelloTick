@@ -6,9 +6,16 @@ import {
     StyleSheet,
     ScrollView,
     Input,
+    Dimensions
 } from "react-native";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const DropDown = (props) => {
     return (
@@ -40,7 +47,7 @@ const styles = StyleSheet.create({
         zIndex: 6,
         backgroundColor: "white",
         borderRadius: "15%",
-        height: 284,
+        height: scaleHeight * 284,
     },
     tooltipArrow: {
         position: "absolute",
@@ -56,8 +63,8 @@ const styles = StyleSheet.create({
     scrollContainer: {
         backgroundColor: "white",
         padding: 10,
-        width: 200,
-        height: 190,
+        width: scaleHeight * 200,
+        height: scaleHeight * 190,
         marginTop: "1rem",
         borderRadius: "16px 16px 30px 36px",
     },
@@ -70,13 +77,13 @@ const styles = StyleSheet.create({
         borderBottomColor: "darkgray",
     },
     radioBtnDiv: {
-        height: 20,
-        width: 20,
-        borderRadius: 10,
+        height: scaleHeight * 20,
+        width: scaleHeight * 20,
+        borderRadius: scaleHeight * 10,
         backgroundColor: "white",
         alignItems: "center",
         justifyContent: "center",
-        marginBottom: 5,
+        marginBottom: scaleHeight * 5,
     },
 });
 

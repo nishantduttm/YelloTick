@@ -44,6 +44,9 @@ import {
     removePunchInTime,
 } from "../utils/StorageUtils";
 import { BackHandler } from "react-native";
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
 
 const MenuOptions = ({ style, onLogout }) => {
     return (
@@ -53,7 +56,7 @@ const MenuOptions = ({ style, onLogout }) => {
                 <FontAwesomeIcon
                     icon={faShareNodes}
                     color="#CA1F3F"
-                    size={25}
+                    size={25 * scaleHeight}
                 />
             </View>
             <Pressable
@@ -61,17 +64,17 @@ const MenuOptions = ({ style, onLogout }) => {
                 onPress={onLogout}
             >
                 <Text style={menuStyle.itemText}>Logout</Text>
-                <FontAwesomeIcon icon={faPowerOff} color="#CA1F3F" size={25} />
+                <FontAwesomeIcon
+                    icon={faPowerOff}
+                    color="#CA1F3F"
+                    size={25 * scaleHeight}
+                />
             </Pressable>
             <View></View>
             <Image source={require("../assets/bottomimgeline.png")} />
         </View>
     );
 };
-
-const screenWidth = Dimensions.get("window").width;
-const screenHeight = Dimensions.get("window").height;
-const referenceHeight = 840;
 
 const scaleHeight = screenHeight / referenceHeight;
 
@@ -217,8 +220,8 @@ const Home = ({
                                 </Text>
                             </View>
                             <Text style={styles.remainingTargetText}>
-                                {100 - targetPercentageAcheived}% remaining this
-                                month
+                                {100 - targetPercentageAcheived}% Remaining This
+                                Month
                             </Text>
                         </View>
                         <Pressable
@@ -228,6 +231,8 @@ const Home = ({
                             <View style={styles.plusIcon}>
                                 <Image
                                     source={require("../assets/PlusIcon.png")}
+                                    resizeMode="contain"
+                                    style={{ height: "100%", width: "100%" }}
                                 />
                             </View>
                         </Pressable>
@@ -239,7 +244,7 @@ const Home = ({
                         <View style={styles.dealsRow1}>
                             <DealCard
                                 type="dealsClosed"
-                                score={salesProfile["currentSales"]}
+                                score={`${salesProfile["currentSales"]}/${salesProfile["currentTarget"]}`}
                                 idx={1}
                                 target={salesProfile["currentTarget"]}
                                 onClick={onDealCardClickedHandler}
@@ -262,7 +267,7 @@ const Home = ({
                             />
                             <DealCard
                                 type="attendance"
-                                score={attendance}
+                                score={`${attendance}/27`}
                                 idx={4}
                                 onClick={onDealCardClickedHandler}
                             />
@@ -273,9 +278,7 @@ const Home = ({
                     </View>
                 </View>
             </View>
-            <View style={styles.avatarContainer}>
-                
-            </View>
+            <View style={styles.avatarContainer}></View>
             {isMenuOpened && (
                 <MenuOptions style={styles.menuItem} onLogout={onLogout} />
             )}
@@ -283,11 +286,14 @@ const Home = ({
                 <BlurView style={styles.menuCard} intensity={1000} tint="dark">
                     <View style={styles.bottomCard}>
                         <View style={styles.homeButtonContainer}>
-                            <FontAwesomeIcon
-                                icon={faHome}
-                                color="white"
-                                size={30 * scaleHeight}
-                                style={{ marginTop: 25 * scaleHeight }}
+                            <Image
+                                source={require("../assets/Home.png")}
+                                resizeMode="contain"
+                                style={{
+                                    height: 30 * scaleHeight,
+                                    width: 30 * scaleHeight,
+                                    marginTop: 35 * scaleHeight,
+                                }}
                             />
                             <NextButton
                                 style={{
@@ -488,10 +494,10 @@ const styles = StyleSheet.create({
         position: "absolute",
         top: 100 * scaleHeight,
         backgroundColor: "#D9D9D9",
-        height: 125,
-        width: 131,
-        marginLeft: 10,
-        borderRadius: 20,
+        height: 125 * scaleHeight,
+        width: 131 * scaleHeight,
+        marginLeft: 10 * scaleHeight,
+        borderRadius: 20 * scaleHeight,
     },
     greeting: {
         position: "absolute",
@@ -500,7 +506,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         flex: 1,
         width: "100%",
-        marginLeft: 20 * scaleHeight,
+        marginLeft: 30 * scaleHeight,
     },
     goodMorningText: {
         color: "white",
@@ -516,16 +522,22 @@ const styles = StyleSheet.create({
         marginTop: 40 * scaleHeight,
         justifyContent: "flex-end",
         marginRight: 20 * scaleHeight,
-        borderRadius: 14 * scaleHeight,
     },
     plusIcon: {
-        borderRadius: 28 * scaleHeight,
-        alignSelf: "flex-end",
-        marginBottom: 40,
+        alignItems: "center",
+        justifyContent: "center",
+        height: 60 * scaleHeight,
+        width: 60 * scaleHeight,
+        backgroundColor: "white",
+        paddingTop: 7 * scaleHeight,
+        borderRadius: 35 * scaleHeight,
+        // padding: 4,
+        marginBottom: 40 * scaleHeight,
     },
     container1: {
         backgroundColor: "#F1F1F1",
         borderTopLeftRadius: 30 * scaleHeight,
+        borderBottomLeftRadius: 30 * scaleHeight,
         paddingVertical: 10 * scaleHeight,
         marginTop: 70 * scaleHeight,
         marginLeft: 20 * scaleHeight,
@@ -534,7 +546,7 @@ const styles = StyleSheet.create({
         justifyContent: "flex-start",
         alignItems: "flex-start",
         marginVertical: 10 * scaleHeight,
-        marginLeft: 30,
+        marginLeft: 30 * scaleHeight,
     },
     dealsContainer: {},
     dealsRow1: {
@@ -580,7 +592,7 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 40 * scaleHeight,
         position: "absolute",
         bottom: 0,
-        top: 600 * scaleHeight,
+        top: 690 * scaleHeight,
         width: "100%",
         justifyContent: "center",
     },
@@ -592,6 +604,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginHorizontal: 30 * scaleHeight,
         justifyContent: "space-around",
+        marginBottom:40
     },
     menuCard: {
         flex: 1,
@@ -625,7 +638,7 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
     },
     line: {
-        marginLeft: 10,
+        marginLeft: 10 * scaleHeight,
     },
 });
 

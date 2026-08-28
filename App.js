@@ -2,11 +2,13 @@ import { StyleSheet, View, StatusBar, useWindowDimensions } from "react-native";
 import AddMerchantScreen from "./Screens/AddMerchants/AddMerchant";
 import LoginScreen from "./Screens/LoginScreen";
 import { useEffect, useRef, useState } from "react";
-import { useFonts } from "expo-font";
 import Home from "./Screens/Home";
 import { refreshToken } from "./utils/ApiUtils";
 import { BackHandler } from "react-native";
 import { checkExpoAppVersion } from "./utils/common-utils";
+import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
+
 import {
     removeAccessToken,
     removeCredential,
@@ -15,6 +17,18 @@ import {
 import NotificationScreen from "./Screens/Notifications";
 
 export default function App() {
+    const [loaded, error] = useFonts({
+        "Inter-Regular": require("./assets/fonts/Inter-Regular.ttf"),
+        "Inter-SemiBold": require("./assets/fonts/Inter-SemiBold.ttf"),
+        "Inter-Black": require("./assets/fonts/Inter-ExtraBold.ttf"),
+    });
+
+    useEffect(() => {
+        if (loaded || error) {
+            SplashScreen.hideAsync();
+        }
+    }, [loaded, error]);
+
     StatusBar.setHidden(true);
 
     const refreshTokenTimer = useRef(null);
@@ -25,12 +39,10 @@ export default function App() {
 
     useEffect(() => {
         checkExpoAppVersion();
-    }, []); 
+    }, []);
 
     const [screenIndex, setScreenIndex] = useState(0);
-    const [fontsLoaded] = useFonts({
-        "varela-round": require("./assets/fonts/Arimo-VariableFont_wght.ttf"),
-    });
+
     const handleBackButton = () => {
         setScreenIndex((prev) => {
             if (prev <= 2.1) {
@@ -88,6 +100,9 @@ export default function App() {
             });
         }, 2400000);
     };
+    if (!loaded && !error) {
+        return null;
+    }
 
     return (
         <View style={styles.container}>

@@ -1,7 +1,13 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { View, Text, Image, StyleSheet, Pressable } from "react-native";
+import { View, Text, Image, StyleSheet, Pressable, Dimensions } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import NextButton from "../NextButton";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const PaymentScreen = (props) => {
     const onPressHandler = async () => {
@@ -23,6 +29,7 @@ const PaymentScreen = (props) => {
                 <Image
                     source={require("../../assets/scan.png")}
                     style={styles.image}
+                    resizeMode="contain"
                 />
                 <Text style={styles.subheading}>
                     Scan to pay with any UPI App.
@@ -59,45 +66,47 @@ const styles = StyleSheet.create({
         position: "relative",
         width: "100%",
         height: "75%",
-        top: 5,
-        paddingHorizontal: 20,
+        top: 5 * scaleHeight,
+        paddingHorizontal: 20 * scaleHeight ,
     },
     image: {
         alignSelf: "center",
-        marginTop: 10,
+        marginTop: 10 * scaleHeight,
+        height:150 * scaleHeight
     },
     textContainer: {
-        marginTop: 10,
+        marginTop: 10 * scaleHeight,
     },
     subheading: {
-        fontSize: 20,
+        fontSize: 16 * scaleHeight,
         alignSelf: "center",
-        marginTop: 10,
+        marginTop: 10 * scaleHeight,
     },
     heading: {
-        fontSize: 20,
-        fontWeight: "bold",
+        fontSize: 20 * scaleHeight,
+        fontWeight: "800",
         alignSelf: "center",
-        marginTop: 5,
+        marginTop: 5 * scaleHeight,
     },
     imageContainer: {
-        height: 40,
-        width: 300,
-        marginTop: 40,
+        height: 40 * scaleHeight,
+        width: 200 * scaleHeight,
+        marginTop: 40 * scaleHeight,
         alignSelf: "center",
     },
     upiIdContainer: {
         flexDirection: "row",
-        justifyContent: "space-between",
-        marginTop: 10,
+        marginTop: 40 * scaleHeight,
+        marginLeft:80 * scaleHeight,
         width: "100%",
     },
     copyIcon: {
         backgroundColor: "white",
         elevation: 10,
         borderRadius: 36,
-        padding: 13,
+        padding: 13 * scaleHeight,
         shadowColor: "black",
+        marginLeft:10,
         shadowOffset: { height: 1, width: 1 },
     },
 });

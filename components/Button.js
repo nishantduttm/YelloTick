@@ -1,6 +1,12 @@
 import React from "react";
-import { View, Text, StyleSheet, Pressable } from "react-native";
+import { View, Text, StyleSheet, Pressable, Dimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+
+const screenWidth = Dimensions.get("window").width;
+const screenHeight = Dimensions.get("window").height;
+const referenceHeight = 840;
+
+const scaleHeight = screenHeight / referenceHeight;
 
 const Button = (props) => {
     return (
@@ -21,12 +27,12 @@ const styles = StyleSheet.create({
     container: {
         alignItems: "center",
         justifyContent: "center",
-        marginTop: 40,
+        marginTop: scaleHeight * 40,
         width: "100%",
     },
     text: {
         color: "white",
-        fontSize: 18,
+        fontSize: scaleHeight * 18,
         fontWeight: "bold",
     },
     button: {
@@ -34,19 +40,19 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         color: "white",
         alignItems: "center",
-        borderRadius: 30,
+        borderRadius: scaleHeight * 30,
         justifyContent: "space-around",
-        padding: 5,
-        height: 50,
-        borderWidth: 2,
+        padding: scaleHeight * 5,
+        height: scaleHeight * 50,
+        borderWidth: scaleHeight * 2,
         borderColor: "white",
-        paddingHorizontal: 20,
+        paddingHorizontal: scaleHeight * 20,
     },
     iconContainer: {
         backgroundColor: "white",
-        borderRadius: 28,
-        padding: 4,
-        width: 50,
+        borderRadius: scaleHeight * 28,
+        padding: scaleHeight * 4,
+        width: scaleHeight * 50,
         alignItems: "center",
         position: "absolute",
         left: 0,
